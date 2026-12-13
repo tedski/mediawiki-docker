@@ -1,0 +1,30 @@
+{
+    "name": "tedski/mediawiki-docker",
+    "description": "Dependabot manifest for the custom MediaWiki image. The image itself is built from composer.local.json; this file keeps extension pins reviewable and bumpable.",
+    "type": "project",
+    "license": "Apache-2.0",
+    "repositories": [
+        {
+            "type": "path",
+            "url": "extensions/OpenIDConnect",
+            "options": {
+                "symlink": false
+            }
+        }
+    ],
+    "require": {
+        "php": ">=8.3",
+        "mediawiki/pluggable-auth": "^7.6",
+        "mediawiki/openidconnect": "dev-main"
+    },
+    "minimum-stability": "dev",
+    "prefer-stable": true,
+    "config": {
+        "allow-plugins": {
+            "composer/installers": true
+        },
+        "platform": {
+            "php": "8.3.37"
+        }
+    }
+}

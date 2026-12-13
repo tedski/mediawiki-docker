@@ -1,0 +1,18 @@
+version: 2
+updates:
+  # Bumps the FROM mediawiki:stable base tag.
+  - package-ecosystem: docker
+    directory: /
+    schedule:
+      interval: weekly
+  # Bumps PluggableAuth (and the jumbojett OIDC lib) via composer.lock.
+  # mediawiki/openidconnect is vendored source and is *not* Dependabot-tracked —
+  # bump it manually (see README) and let this PR's build+push validate it.
+  - package-ecosystem: composer
+    directory: /
+    schedule:
+      interval: weekly
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly

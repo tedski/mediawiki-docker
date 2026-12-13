@@ -1,0 +1,13 @@
+{
+    "require": {
+        "mediawiki/pluggable-auth": "^7.6"
+    },
+    "extra": {
+        "merge-plugin": {
+            "include": [
+                "extensions/OpenIDConnect/composer.json"
+            ],
+            "recurse": true
+        }
+    }
+}
