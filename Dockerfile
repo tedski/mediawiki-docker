@@ -12,6 +12,11 @@ RUN apt-get update \
     && apt-get install -y --no-install-recommends unzip \
     && rm -rf /var/lib/apt/lists/*
 
+# MediaWiki's UDPTransport (the statsd sink configured via $wgStatsTarget)
+# uses socket_create and the AF_INET/AF_INET6 constants from the sockets
+# extension, which the base image does not ship.
+RUN docker-php-ext-install sockets
+
 # OpenIDConnect is not published to Packagist, so it is vendored here at a
 # pinned commit (extensions/OpenIDConnect; see README — not Dependabot-tracked).
 COPY extensions/OpenIDConnect/ /var/www/html/extensions/OpenIDConnect/
