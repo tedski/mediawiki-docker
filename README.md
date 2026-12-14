@@ -16,6 +16,12 @@ Also consumes `wikimedia/mediawiki-extensions-OpenIDConnect`
   `extensions/OpenIDConnect` from
   https://github.com/wikimedia/mediawiki-extensions-OpenIDConnect and let the
   buildpush workflow publish the new `:latest`.
+- **PHP `sockets` extension** — upstream `mediawiki:stable` omits it, but
+  MediaWiki's UDPTransport (the statsd sink behind `$wgStatsTarget`) needs
+  `AF_INET`/`AF_INET6` from it; without it, enabling statsd fatals every
+  request path (`Undefined constant "Wikimedia\AF_INET"`).
+- **Composer + `unzip`** — the stock image ships neither; both are required to
+  resolve the extensions at build time.
 
 Dependencies are resolved at build time: the Dockerfile copies
 `composer.local.json` into the image (MediaWiki's merge-plugin input) and runs
